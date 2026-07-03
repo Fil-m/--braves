@@ -7,7 +7,7 @@
     <title>Infinity Braves — Широкий скринінг нейровідмінності (UA)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --cyan: #00aeef;
@@ -21,6 +21,9 @@
             --dgrey: #333333;
             --white: #ffffff;
             --lgrey: #f5f7fa;
+            --red: #ef4444;
+            --accent: #f59e0b;
+            --green: #22c55e;
 
             /* Profile specific mapped to logo */
             --c-adhd: var(--cyan);
@@ -31,7 +34,7 @@
             --c-ptsd: var(--magenta);
             --c-anx: #008ebf;
             --c-ocd: #4d4d4d;
-            --c-sen: #ed1c24
+            --c-sen: #ed1c24;
         }
 
         * {
@@ -42,22 +45,28 @@
         }
 
         body {
-            background: #eef2f5;
-            padding: 20px;
+            background-color: #0f172a;
+            background-image: radial-gradient(at 0% 0%, rgba(99, 94, 150, 0.12) 0px, transparent 50%),
+                              radial-gradient(at 100% 0%, rgba(0, 174, 239, 0.12) 0px, transparent 50%),
+                              radial-gradient(at 50% 100%, rgba(236, 0, 140, 0.08) 0px, transparent 50%);
+            background-attachment: fixed;
+            padding: 90px 20px 40px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 20px
+            gap: 30px;
+            color: #1e293b;
         }
 
         .page {
             background: var(--white);
             width: 210mm;
             min-height: 297mm;
-            padding: 8mm 10mm;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
+            padding: 12mm 14mm;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
             position: relative;
-            border-radius: 4px
+            border-radius: 12px;
+            transition: all 0.3s ease;
         }
 
         /* Header */
@@ -65,9 +74,9 @@
             background: #ffffff;
             color: var(--navy);
             text-align: center;
-            padding: 10px 14px;
-            border-radius: 4px 4px 0 0;
-            margin: -8mm -10mm 15px;
+            padding: 15px 20px;
+            border-radius: 8px 8px 0 0;
+            margin: -12mm -14mm 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -76,9 +85,9 @@
         }
 
         .p-header h1 {
-            font-size: 18pt;
+            font-size: 22pt;
             font-weight: 900;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             background: var(--gradient);
             -webkit-background-clip: text;
             background-clip: text;
@@ -88,15 +97,11 @@
         }
 
         .p-header .sub {
-            font-size: 8pt;
-            opacity: .8;
+            font-size: 10pt;
+            font-weight: 600;
+            color: #475569;
+            opacity: .9;
             margin-top: 3px
-        }
-
-        .p-header .langs {
-            font-size: 7.5pt;
-            opacity: .7;
-            margin-top: 2px
         }
 
         /* Section headers */
@@ -105,13 +110,13 @@
             align-items: center;
             background: var(--gradient);
             color: #ffffff;
-            padding: 10px 14px;
+            padding: 12px 16px;
             font-size: 13pt;
             font-weight: 800;
-            margin-top: 12px;
-            border-radius: 4px;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-            border-left: 5px solid rgba(0, 0, 0, 0.1)
+            margin-top: 20px;
+            border-radius: 8px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+            border-left: 5px solid rgba(0, 0, 0, 0.15)
         }
 
         /* Question table */
@@ -119,12 +124,13 @@
             width: 100%;
             border-collapse: collapse;
             font-size: 11pt;
-            margin-bottom: 8px
+            margin-bottom: 12px
         }
 
         .q-table tr {
-            border-bottom: 1px solid #e8e8e8;
-            page-break-inside: avoid
+            border-bottom: 1px solid #f1f5f9;
+            page-break-inside: avoid;
+            transition: background-color 0.2s ease, border-left 0.2s ease;
         }
 
         .q-table tr:last-child {
@@ -132,129 +138,231 @@
         }
 
         .q-table td {
-            padding: 8px 8px;
-            vertical-align: top
+            padding: 12px 8px;
+            vertical-align: middle
         }
 
         .q-num {
-            width: 20px;
-            color: var(--dgrey);
-            font-weight: 700;
-            white-space: nowrap
+            width: 32px;
+            color: #64748b;
+            font-weight: 800;
+            font-size: 11pt;
+            text-align: center;
         }
 
         .q-text {
-            line-height: 1.6; font-size: 11.5pt;
+            line-height: 1.6;
+            font-size: 11.5pt;
+            color: #1e293b;
         }
 
-        .q-text em {
-            font-size: 7pt;
-            color: var(--dgrey);
+        .q-text strong {
+            font-weight: 600;
+        }
+
+        .q-note {
+            font-size: 9.5pt;
+            color: #64748b;
             font-style: normal;
             display: block;
-            margin-top: 0
+            margin-top: 4px;
+            line-height: 1.4;
         }
 
         .print-only {
             display: none
         }
 
-        .q-note {
-            font-size: 8pt;
-            color: #888;
-            font-style: italic;
-            display: block;
-            margin-top: 1px
-        }
-
         .a-col {
-            width: 300px;
-            min-width: 300px;
+            width: 250px;
+            min-width: 250px;
             padding-left: 10px !important
         }
 
-        .radio-group {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 4px;
-            align-items: end
+        /* Radio Buttons Screen Styling */
+        @media screen {
+            .radio-group {
+                display: flex;
+                background: #f1f5f9;
+                padding: 3px;
+                border-radius: 30px;
+                gap: 2px;
+                border: 1px solid #e2e8f0;
+                width: 100%;
+            }
+
+            .radio-label {
+                flex: 1;
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: center;
+                padding: 8px 16px;
+                border-radius: 30px;
+                font-size: 10pt;
+                font-weight: 600;
+                cursor: pointer;
+                color: #64748b;
+                transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+                position: relative;
+                user-select: none;
+            }
+
+            .radio-box {
+                display: none !important;
+            }
+
+            .radio-label input {
+                position: absolute;
+                opacity: 0;
+                width: 0;
+                height: 0;
+                pointer-events: none;
+            }
+
+            .radio-label span:not(.radio-box) {
+                margin: 0 !important;
+                display: inline-block;
+            }
+
+            .radio-label:hover {
+                background: #e2e8f0;
+                color: #334155;
+            }
+
+            .radio-label:has(input[value="1"]:checked) {
+                background: #94a3b8;
+                color: white;
+            }
+
+            .radio-label:has(input[value="2"]:checked) {
+                background: var(--orange);
+                color: white;
+            }
+
+            .radio-label:has(input[value="3"]:checked) {
+                background: var(--navy);
+                color: white;
+            }
+
+            .radio-label:has(input:focus-visible) {
+                outline: 2px solid var(--cyan);
+                outline-offset: 2px;
+                z-index: 2;
+            }
         }
 
-        .radio-label {
+        /* Sticky Progress Bar */
+        .progress-sticky {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            z-index: 1000;
+            padding: 12px 24px;
             display: flex;
-            flex-direction: column-reverse;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .progress-sticky-content {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
             align-items: center;
-            text-align: center;
-            gap: 4px;
-            cursor: pointer;
-            font-size: 9pt;
-            line-height: 1.4;
-            color: var(--dgrey);
-            font-weight: 400
+            justify-content: space-between;
+            gap: 20px;
         }
 
-        .radio-box {
-            width: 12px;
-            height: 12px;
-            border: 1.5px solid #aaa;
-            border-radius: 2px;
-            display: inline-block;
-            flex-shrink: 0;
-            background: #fff;
-            position: relative
+        .progress-sticky-text {
+            font-size: 10.5pt;
+            color: #334155;
+            font-weight: 600;
+            white-space: nowrap;
         }
 
-        .radio-label span:not(.radio-box) {
-            display: block;
-            margin-bottom: 2px
+        .progress-sticky-track {
+            flex-grow: 1;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 9999px;
+            overflow: hidden;
         }
 
-        .radio-label input {
-            display: none
+        .progress-sticky-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00aeef, #ec008c);
+            border-radius: 9999px;
+            width: 0%;
+            transition: width 0.3s ease;
         }
 
-        .radio-label input:checked~.radio-box {
-            background: var(--navy);
-            border-color: var(--navy)
+        /* Validation Banner */
+        .validation-banner {
+            background: #fffbeb;
+            border: 1px solid #fef3c7;
+            border-left: 4px solid #f59e0b;
+            color: #b45309;
+            padding: 14px 20px;
+            font-size: 10.5pt;
+            font-weight: 500;
+            border-radius: 8px;
+            margin: 0 0 20px;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.05);
+            width: 100%;
+            max-width: 210mm;
+            animation: fadeIn 0.3s ease;
         }
 
-        .radio-label input:checked~.radio-box::after {
-            content: '✓';
-            position: absolute;
-            top: -1px;
-            left: 1px;
-            font-size: 8px;
-            color: #fff
+        .validation-banner.show {
+            display: flex;
         }
 
-        /* Results */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-        /* Results Styles - Cleaned */
+        /* Results Panel */
         #resultsPanel {
             background: var(--lgrey);
-            border: 2px dashed #999;
-            border-radius: 6px;
-            padding: 15px;
-            margin: 8px 0;
-            min-height: 60px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            min-height: 80px;
+            transition: all 0.3s ease;
+        }
+
+        #resultsPanel.visible {
+            border-style: solid;
+            border-color: #e2e8f0;
+            background: #f8fafc;
         }
 
         .results-header {
-            font-size: 10pt;
+            font-size: 12pt;
             font-weight: 800;
             color: #fff;
             background: var(--gradient);
-            padding: 8px;
-            border-radius: 4px;
-            margin-bottom: 10px;
+            padding: 10px 16px;
+            border-radius: 6px;
+            margin-bottom: 15px;
             text-align: center;
         }
 
         .print-time {
-            font-size: 6.5pt;
-            color: #888;
+            font-size: 8pt;
+            color: #64748b;
             text-align: center;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
         }
 
         .manual-calc-grid {
@@ -263,35 +371,35 @@
         }
 
         .manual-calc-grid .manual-title {
-            font-size: 8pt;
-            font-weight: 700;
+            font-size: 8.5pt;
+            font-weight: 800;
             margin-bottom: 4px;
             color: var(--navy);
         }
 
         .manual-calc-grid .manual-desc {
-            font-size: 7.5pt;
+            font-size: 8pt;
             color: var(--dgrey);
-            margin-bottom: 8px;
+            margin-bottom: 10px;
             line-height: 1.4;
         }
 
         .manual-table {
             width: 100%;
-            font-size: 7.5pt;
+            font-size: 8pt;
             border-collapse: collapse;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
 
         .manual-table thead tr {
-            border-bottom: 1px solid #ccc;
+            border-bottom: 2px solid #cbd5e1;
             font-weight: bold;
-            background: #eee;
+            background: #e2e8f0;
         }
 
         .manual-table td {
-            padding: 4px;
-            border-bottom: 1px solid #eee;
+            padding: 6px 8px;
+            border-bottom: 1px solid #e2e8f0;
         }
 
         .manual-table .tc {
@@ -299,37 +407,31 @@
         }
 
         .manual-table .key-col {
-            font-size: 6pt;
-            font-weight: 600;
+            font-size: 7.5pt;
+            font-weight: 700;
             white-space: nowrap;
+            color: #475569;
         }
 
         .manual-legend {
-            font-size: 7pt;
+            font-size: 8pt;
             font-weight: 700;
             color: var(--navy);
-            margin-top: 6px;
+            margin-top: 10px;
             text-align: center;
-            padding: 6px;
+            padding: 8px;
             background: #e8e8f0;
-            border-radius: 4px;
-        }
-
-        @media print {
-            #resultsPanel {
-                padding: 8px;
-                border-color: var(--navy);
-                background: #fdfdfd;
-            }
+            border-radius: 6px;
         }
 
         #resultsPanel::before {
-            content: '📊 Результати з\'являться після заповнення всіх питань / Results appear after completing all questions';
+            content: '📊 Результати з\'являться після заповнення всіх питань';
             display: block;
             text-align: center;
-            color: #aaa;
-            font-size: 7.5pt;
-            padding: 10px 0
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 10pt;
+            padding: 15px 0
         }
 
         #resultsPanel.visible::before {
@@ -339,77 +441,103 @@
         .bars {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 4px 12px
+            gap: 12px 24px
         }
 
         .bar-row {
-            font-size: 7pt
+            font-size: 9pt;
+            background: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
         }
 
         .bar-label {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 2px;
-            font-weight: 700
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .bar-label .cat-title {
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .severity-badge {
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 7.5pt;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .severity-badge.high {
+            background: #fee2e2;
+            color: #ef4444;
+        }
+
+        .severity-badge.mid {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .severity-badge.low {
+            background: #dcfce7;
+            color: #22c55e;
         }
 
         .bar-track {
-            background: #e0e0e0;
-            border-radius: 3px;
-            height: 8px;
-            overflow: hidden
+            background: #e2e8f0;
+            border-radius: 4px;
+            height: 10px;
+            overflow: hidden;
+            width: 100%;
         }
 
         .bar-fill {
             height: 100%;
-            border-radius: 3px;
-            transition: width .4s
-        }
-
-        .bar-fill.high {
-            background: var(--red)
-        }
-
-        .bar-fill.mid {
-            background: var(--accent)
-        }
-
-        .bar-fill.low {
-            background: #4caf50
+            border-radius: 4px;
+            transition: width .5s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         /* Warning */
         .warn {
-            background: #fff;
+            background: #fff5f5;
             color: var(--red);
-            border: 1px solid var(--red);
+            border: 1px solid #fee2e2;
+            border-left: 4px solid var(--red);
             text-align: center;
-            padding: 4px 8px;
-            font-size: 7.5pt;
-            font-weight: 800;
-            margin: 6px 0
+            padding: 8px 12px;
+            font-size: 8.5pt;
+            font-weight: 700;
+            margin: 10px 0;
+            border-radius: 6px;
         }
 
         /* Rights */
         .rights-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin: 8px 0
+            gap: 12px;
+            margin: 12px 0
         }
 
         .rights-card {
             background: var(--lgrey);
-            border-radius: 4px;
-            padding: 8px 10px;
-            border-left: 3px solid var(--teal)
+            border-radius: 8px;
+            padding: 12px 14px;
+            border-left: 4px solid var(--teal);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.01);
         }
 
         .rights-card h4 {
-            font-size: 8pt;
+            font-size: 9.5pt;
             font-weight: 800;
             color: var(--navy);
-            margin-bottom: 4px
+            margin-bottom: 6px
         }
 
         .rights-card ul {
@@ -418,9 +546,9 @@
         }
 
         .rights-card li {
-            font-size: 7pt;
+            font-size: 8pt;
             color: var(--dgrey);
-            padding: 1px 0;
+            padding: 3px 0;
             line-height: 1.4
         }
 
@@ -437,33 +565,69 @@
             align-items: center;
             background: var(--gradient);
             color: #fff;
-            border-radius: 4px;
-            padding: 8px 12px;
-            margin-top: 8px
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(99, 94, 150, 0.15);
+            gap: 15px;
         }
 
         .contact a {
-            color: var(--accent);
+            color: #ffffff;
             font-weight: 700;
-            font-size: 9pt;
-            text-decoration: none
+            font-size: 11pt;
+            text-decoration: underline
         }
 
         .contact .langs-sm {
-            font-size: 6.5pt;
-            opacity: .7;
+            font-size: 8pt;
+            opacity: .8;
             margin-top: 2px
+        }
+
+        .contact-mid-text {
+            flex: 1;
+            margin: 0 15px;
+            font-size: 8.5pt;
+            font-weight: 700;
+            text-align: center;
+            border-left: 1px solid rgba(255, 255, 255, 0.3);
+            padding-left: 15px;
+            line-height: 1.4;
         }
 
         #qr-code-img {
             display: inline-block;
             background: #fff;
-            padding: 2px;
-            border-radius: 4px;
-            width: 64px;
-            height: 64px;
+            padding: 4px;
+            border-radius: 8px;
+            width: 72px;
+            height: 72px;
             flex-shrink: 0;
             object-fit: contain;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: linear-gradient(135deg, #00aeef, #635e96);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 10.5pt;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+            z-index: 100;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
         }
 
         @page {
@@ -471,45 +635,27 @@
             margin: 0.2in 0.25in;
         }
 
+        /* Top-level Print Styles */
         @media print {
-            .a-col {
-                width: 35% !important;
-                min-width: 170px !important;
-                padding-left: 5px !important;
-            }
-
-            .radio-group {
-                gap: 2px !important;
-            }
-
             body {
                 display: block !important;
-                background: none;
-                padding: 0;
-                font-size: 11.0pt;
+                background: none !important;
+                padding: 0 !important;
+                font-size: 11pt;
+                color: #000 !important;
             }
-
-
-
 
             .page {
-                box-shadow: none;
-                width: 100%;
+                box-shadow: none !important;
+                border: none !important;
+                width: 100% !important;
                 min-height: auto !important;
                 height: auto !important;
-                padding: 0;
+                padding: 0 !important;
+                margin: 0 !important;
+                display: block !important;
                 page-break-after: auto;
                 break-inside: auto;
-                margin: 0;
-                display: block !important;
-            }
-
-            #page1,
-            #page1b,
-            #page1c,
-            #page2 {
-                position: relative;
-                float: none !important;
             }
 
             #page1b,
@@ -519,88 +665,142 @@
                 break-before: page !important;
             }
 
-
-
-
             .p-header {
-                margin: -2mm -2mm 1px;
-                padding: 3px 6px;
-                border-bottom: 1px solid #eee;
-            }
-
-            .p-header img {
-                height: 20px !important;
-                width: auto !important;
-            }
-
-            .p-header .langs {
-                font-size: 6.5pt;
-                margin-top: 0px;
+                margin: -2mm -2mm 10px;
+                padding: 8px 12px;
+                border-bottom: 1px solid #ccc;
             }
 
             .section-hdr {
-                font-size: 9.5pt;
-                padding: 3px 6px;
-                margin-top: 2px;
+                font-size: 10pt;
+                padding: 5px 8px;
+                margin-top: 6px;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
-                color: #ffffff !important
+                color: #ffffff !important;
+                background: var(--gradient) !important;
             }
 
             .q-table {
-                font-size: 9pt;
-                line-height: 1.1;
-                margin-bottom: 0px
+                font-size: 9.5pt;
+                line-height: 1.2;
+                margin-bottom: 2px;
             }
 
             .q-table td {
-                padding: 1.5px 0 !important;
+                padding: 3px 0 !important;
             }
 
-            .q-table tr {
-                page-break-inside: avoid;
-                break-inside: avoid;
+            .q-text {
+                font-size: 9.5pt;
+            }
+
+            .q-text em,
+            .q-note {
+                font-size: 8pt;
+                line-height: 1.1;
+                color: #444;
+            }
+
+            .a-col {
+                width: 30% !important;
+                min-width: 150px !important;
+                padding-left: 5px !important;
+            }
+
+            /* Print layout for Radio options */
+            .radio-group {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr 1fr !important;
+                gap: 2px !important;
+                background: none !important;
+                border: none !important;
+                padding: 0 !important;
+            }
+
+            .radio-label {
+                display: flex !important;
+                flex-direction: row-reverse !important;
+                align-items: center !important;
+                justify-content: flex-end !important;
+                gap: 4px !important;
+                font-size: 8pt !important;
+                color: #000 !important;
+                background: none !important;
+                padding: 0 !important;
+                cursor: default !important;
+            }
+
+            .radio-box {
+                display: inline-block !important;
+                width: 10px;
+                height: 10px;
+                border: 1px solid #000 !important;
+                border-radius: 2px;
+                background: #fff !important;
+                position: relative;
+                flex-shrink: 0;
+            }
+
+            .radio-label input:checked ~ .radio-box {
+                background: #000 !important;
+                border-color: #000 !important;
+            }
+
+            .radio-label input:checked ~ .radio-box::after {
+                content: '✓' !important;
+                position: absolute;
+                top: -3.5px;
+                left: 0.5px;
+                font-size: 9px;
+                color: #fff !important;
+                font-weight: bold;
+            }
+
+            .radio-label span:not(.radio-box) {
+                display: inline !important;
+                margin: 0 !important;
             }
 
             .rights-grid {
-                gap: 4px;
-                margin: 2px 0;
+                gap: 6px;
+                margin: 4px 0;
                 page-break-inside: avoid;
             }
 
             .rights-card {
-                padding: 4px 6px;
+                padding: 6px 8px;
                 page-break-inside: avoid;
+                border-left-width: 3px !important;
             }
 
             .rights-card h4 {
-                font-size: 8pt;
-                margin-bottom: 1px;
+                font-size: 8.5pt;
+                margin-bottom: 2px;
             }
 
             .rights-card li {
-                font-size: 7.5pt;
-                line-height: 1.15;
+                font-size: 8pt;
+                line-height: 1.2;
             }
 
             .contact {
-                margin-top: 1px;
-                padding: 3px 6px;
+                margin-top: 10px;
+                padding: 8px 12px;
                 background: var(--gradient) !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
 
             .contact a {
-                font-size: 7.5pt;
+                font-size: 8.5pt;
             }
 
-            /* Print-Specific Result Styles */
             #resultsPanel {
-                padding: 4px;
-                border-color: var(--navy);
-                background: #fdfdfd;
-                margin-top: 2px;
+                padding: 8px;
+                border: 1px solid #000 !important;
+                background: #fff !important;
+                margin-top: 4px;
             }
 
             #resultsPanel::before {
@@ -608,29 +808,8 @@
             }
 
             .warn {
-                margin: 2px 0 !important;
-                padding: 2px 4px !important;
-            }
-
-            .q-text em {
-                font-size: 7.5pt;
-                line-height: 1.05;
-                color: var(--dgrey);
-            }
-
-            .q-note {
-                font-size: 6.5pt;
-                line-height: 1.05;
-            }
-
-            .radio-label {
-                font-size: 6.5pt;
-                line-height: 1.05;
-            }
-
-            .page:last-of-type {
-                page-break-after: avoid;
-                break-after: avoid
+                margin: 4px 0 !important;
+                padding: 4px 8px !important;
             }
 
             .no-print {
@@ -641,15 +820,10 @@
                 display: block !important
             }
 
-            .validation-banner {
-                display: none !important
-            }
-
             /* Force results display in print if filled */
             #resultsPanel.visible {
                 display: block !important;
                 position: static !important;
-                left: auto !important;
                 width: 100% !important
             }
 
@@ -663,46 +837,12 @@
             }
         }
 
-
-        .print-btn {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: var(--teal);
-            color: #fff;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 10pt;
-            font-weight: 700;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
-            z-index: 100
-        }
-
-        .validation-banner {
-            background: #fff3cd;
-            border: 1px solid #ffc107;
-            color: #856404;
-            text-align: center;
-            padding: 4px 8px;
-            font-size: 7pt;
-            font-weight: 600;
-            border-radius: 3px;
-            margin: 4px 0;
-            display: none
-        }
-
-        .validation-banner.show {
-            display: block
-        }
-
         /* Mobile specific styling */
         @media screen and (max-width: 768px) {
             body {
-                padding: 8px;
+                padding: 80px 10px 40px;
                 font-size: 14px;
-                background: #eef2f5;
+                background: #f8fafc;
             }
 
             .page {
@@ -720,21 +860,12 @@
             }
 
             .p-header h1 {
-                font-size: 24px;
-            }
-
-            .p-header .sub {
-                font-size: 11px;
-            }
-
-            .p-header .langs {
-                font-size: 10px;
+                font-size: 18pt;
             }
 
             .section-hdr {
-                font-size: 15px;
-                padding: 10px 14px;
-                margin-top: 20px;
+                font-size: 11pt;
+                padding: 10px 12px;
             }
 
             /* Convert table to block for mobile */
@@ -747,9 +878,9 @@
             }
 
             .q-table tr {
-                margin-bottom: 24px;
-                padding-bottom: 16px;
-                border-bottom: 1px solid #e0e0e0;
+                margin-bottom: 20px;
+                padding-bottom: 12px;
+                border-bottom: 1px solid #e2e8f0;
                 position: relative;
             }
 
@@ -757,95 +888,46 @@
                 padding: 4px 0 !important;
             }
 
-            /* Inline question number and text */
             .q-num {
                 display: inline-block;
-                font-size: 16px;
-                color: var(--teal);
-                margin-right: 8px;
-                font-weight: 800;
+                text-align: left;
+                width: auto;
+                margin-right: 6px;
             }
 
             .q-text {
                 display: inline;
-                font-size: 15px;
+                font-size: 11pt;
                 font-weight: 500;
-                line-height: 1.4;
                 color: var(--navy);
             }
 
-            .q-text em {
+            .q-note {
                 display: block;
-                font-size: 12px;
-                margin-top: 6px;
-                color: #666;
-                line-height: 1.3;
+                font-size: 9.5pt;
+                margin-top: 4px;
+                color: #64748b;
             }
 
-            /* Answer column and row of options */
             .a-col {
                 width: 100% !important;
                 min-width: 100% !important;
                 padding-left: 0 !important;
-                margin-top: 14px;
+                margin-top: 10px;
             }
 
             .radio-group {
-                display: flex;
-                justify-content: space-between;
                 gap: 6px;
-                width: 100%;
             }
 
             .radio-label {
-                flex: 1;
-                flex-direction: column-reverse;
-                background: #f8f9fa;
-                border: 1px solid #eaeaea;
-                border-radius: 8px;
-                padding: 12px 2px;
-                font-size: 10px;
-                font-weight: 600;
-                justify-content: flex-end;
-            }
-
-            .radio-box {
-                width: 20px;
-                height: 20px;
-                margin-bottom: 8px;
-                border-width: 2px;
-            }
-
-            .radio-label input:checked~.radio-box::after {
-                font-size: 14px;
-                top: -1px;
-                left: 2px;
-            }
-
-            /* Check effect for the container */
-            .radio-label:has(input:checked) {
-                background: #f0f8f0;
-                border-color: #a3d9a5;
+                padding: 10px 8px;
+                font-size: 9.5pt;
             }
 
             .rights-grid {
                 grid-template-columns: 1fr;
-                gap: 12px;
-                margin: 16px 0;
-            }
-
-            .rights-card {
-                padding: 12px;
-            }
-
-            .rights-card h4 {
-                font-size: 13px;
-                margin-bottom: 6px;
-            }
-
-            .rights-card li {
-                font-size: 12px;
-                padding: 3px 0;
+                gap: 10px;
             }
 
             .contact {
@@ -853,139 +935,26 @@
                 text-align: center;
                 gap: 12px;
                 padding: 16px;
-                margin-top: 20px;
             }
 
-            .contact a {
-                font-size: 14px;
-            }
-
-            .contact .langs-sm {
-                font-size: 11px;
-            }
-
-            /* Results Panel */
-
-            /* Results Styles - Cleaned */
-            #resultsPanel {
-                background: var(--lgrey);
-                border: 2px dashed #999;
-                border-radius: 6px;
-                padding: 15px;
-                margin: 8px 0;
-                min-height: 60px;
-            }
-
-            .results-header {
-                font-size: 10pt;
-                font-weight: 800;
-                color: #fff;
-                background: var(--gradient);
-                padding: 8px;
-                border-radius: 4px;
-                margin-bottom: 10px;
-                text-align: center;
-            }
-
-            .print-time {
-                font-size: 6.5pt;
-                color: #888;
-                text-align: center;
-                margin-bottom: 5px;
-            }
-
-            .manual-calc-grid {
-                margin-top: 5px;
-                margin-bottom: 12px;
-            }
-
-            .manual-calc-grid .manual-title {
-                font-size: 8pt;
-                font-weight: 700;
-                margin-bottom: 4px;
-                color: var(--navy);
-            }
-
-            .manual-calc-grid .manual-desc {
-                font-size: 7.5pt;
-                color: var(--dgrey);
-                margin-bottom: 8px;
-                line-height: 1.4;
-            }
-
-            .manual-table {
-                width: 100%;
-                font-size: 7.5pt;
-                border-collapse: collapse;
-                margin-bottom: 8px;
-            }
-
-            .manual-table thead tr {
-                border-bottom: 1px solid #ccc;
-                font-weight: bold;
-                background: #eee;
-            }
-
-            .manual-table td {
-                padding: 4px;
-                border-bottom: 1px solid #eee;
-            }
-
-            .manual-table .tc {
-                text-align: center;
-            }
-
-            .manual-table .key-col {
-                font-size: 6pt;
-                font-weight: 600;
-                white-space: nowrap;
-            }
-
-            .manual-legend {
-                font-size: 7.5pt;
-                font-weight: 700;
-                color: var(--navy);
-                margin-top: 10px;
-                text-align: center;
-                padding: 8px;
-                background: #e8ezf0;
-                border-radius: 4px;
-            }
-
-            @media print {
-                #resultsPanel {
-                    padding: 10px;
-                    border-color: var(--navy);
-                    background: #fdfdfd;
-                }
+            .contact-mid-text {
+                border-left: none;
+                border-top: 1px solid rgba(255,255,255,0.2);
+                padding-left: 0;
+                padding-top: 10px;
+                margin: 0;
             }
 
             .bars {
                 grid-template-columns: 1fr;
-                gap: 16px;
-            }
-
-            .bar-row {
-                font-size: 13px;
-            }
-
-            .bar-track {
-                height: 12px;
-            }
-
-            .validation-banner {
-                font-size: 12px;
-                padding: 8px 12px;
-                margin: 12px 0;
-                border-radius: 6px;
+                gap: 10px;
             }
 
             .print-btn {
-                bottom: 12px;
-                right: 12px;
-                font-size: 14px;
-                padding: 12px 24px;
-                border-radius: 30px;
+                bottom: 15px;
+                right: 15px;
+                font-size: 9.5pt;
+                padding: 10px 20px;
             }
         }
     </style>
@@ -993,264 +962,253 @@
 
 <body>
 
+    <!-- Sticky Progress Bar for Online Filling -->
+    <div class="progress-sticky no-print">
+        <div class="progress-sticky-content">
+            <span class="progress-sticky-text">Заповнено питань: <strong id="stickyCount">0</strong> / 40</span>
+            <div class="progress-sticky-track">
+                <div class="progress-sticky-fill" id="stickyFill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Validation Banner for Unfinished Printing -->
+    <div id="valBanner" class="validation-banner no-print">
+        <span style="font-size: 16px;">⚠️</span>
+        <span>
+            <strong>Будь ласка, дайте відповідь на всі запитання!</strong> 
+            Залишилось відповісти на питання: <span id="valMissingList" style="font-weight: 700;"></span>.
+        </span>
+    </div>
+
     <!-- PAGE 1: QUESTIONS 1-15 -->
     <div class="page" id="page1">
         <div class="p-header">
             <h1>INFINITY BRAVES</h1>
             <div class="sub">Широкий скринінг нейровідмінності</div>
-
         </div>
 
-
         <!-- ADHD -->
-        <div class="section-hdr" style="background:linear-gradient(90deg, var(--c-adhd), transparent)">⚡ ADHD / СДУГ /
-            Aufmerksamkeitsdefizit (1–5)</div>
+        <div class="section-hdr" style="background:linear-gradient(90deg, var(--c-adhd), transparent)">⚡ СДУГ (ADHD) / Синдром дефіциту уваги та гіперактивності (1–5)</div>
         <table class="q-table">
             <tr data-q="1">
                 <td class="q-num">1</td>
-                <td class="q-text"><strong>Починаєш багато
-                        справ, але рідко доводиш до кінця?</strong>
-                    <span class="q-note">проекти, курси, ідеї — ентузіазм є, фінал
-                        рідко</span>
+                <td class="q-text">
+                    <strong>Починаєш багато справ, але рідко доводиш до кінця?</strong>
+                    <span class="q-note">проекти, курси, ідеї — ентузіазм є, фінал рідко</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q1" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q1" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q1" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q1" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q1" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q1" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="2">
                 <td class="q-num">2</td>
-                <td class="q-text"><strong>Запізнюєшся навіть коли дуже
-                        намагаєшся не запізнитись?</strong>
+                <td class="q-text">
+                    <strong>Запізнюєшся навіть коли дуже намагаєшся не запізнитись?</strong>
                     <span class="q-note">навіть коли дуже намагаєшся — все одно запізнюєшся</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q2" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q2" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q2" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q2" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q2" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q2" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="3">
                 <td class="q-num">3</td>
-                <td class="q-text"><strong>Не можеш
-                        почати нудне завдання навіть якщо воно важливе?</strong>
+                <td class="q-text">
+                    <strong>Не можеш почати нудне завдання навіть якщо воно важливе?</strong>
                     <span class="q-note">знаєш що важливо — але тіло просто не рухається</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q3" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q3" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q3" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q3" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q3" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q3" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="4">
                 <td class="q-num">4</td>
-                <td class="q-text"><strong>Можеш годинами не відриватись від цікавого — і
-                        забути їсти/спати?</strong>
+                <td class="q-text">
+                    <strong>Можеш годинами не відриватись від цікавого — і забути їсти/спати?</strong>
                     <span class="q-note">занурюєшся в цікаве і час зникає</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q4" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q4" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q4" value="3"><span
-                                class="radio-box"></span><span>Так</span></label>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q4" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q4" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q4" value="3"><span class="radio-box"></span><span>Так</span></label>
                     </div>
                 </td>
             </tr>
             <tr data-q="5">
                 <td class="q-num">5</td>
-                <td class="q-text"><strong>Дієш або говориш
-                        раніше ніж встигаєш подумати — і потім шкодуєш?</strong>
+                <td class="q-text">
+                    <strong>Дієш або говориш раніше ніж встигаєш подумати — і потім шкодуєш?</strong>
                     <span class="q-note">спочатку робиш або кажеш — потім шкодуєш</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q5" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q5" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q5" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q5" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q5" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q5" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
         </table>
 
         <!-- ASD -->
-        <div class="section-hdr" style="background:linear-gradient(90deg, var(--c-asd), transparent)">🧩 ASD / Аутизм /
-            Autism (6–10)</div>
+        <div class="section-hdr" style="background:linear-gradient(90deg, var(--c-asd), transparent)">🧩 РАС (ASD) / Розлади аутистичного спектра (6–10)</div>
         <table class="q-table">
             <tr data-q="6">
                 <td class="q-num">6</td>
-                <td class="q-text"><strong>Важко "читати між
-                        рядків" — коли кажуть одне, мають на увазі інше?</strong>
+                <td class="q-text">
+                    <strong>Важко "читати між рядків" — коли кажуть одне, мають на увазі інше?</strong>
                     <span class="q-note">кажуть „добре“ — а мають на увазі інше</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q6" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q6" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q6" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q6" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q6" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q6" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="7">
                 <td class="q-num">7</td>
-                <td class="q-text"><strong>Певні звуки, запахи або тканини — не "трохи неприємно", а
-                        справжній
-                        дискомфорт?</strong>
-                    <span class="q-note">певна тканина або звук — не просто неприємно, а
-                        фізично боляче</span>
+                <td class="q-text">
+                    <strong>Певні звуки, запахи або тканини — не "трохи неприємно", а справжній дискомфорт?</strong>
+                    <span class="q-note">певна тканина або звук — не просто неприємно, а фізично боляче</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q7" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q7" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q7" value="3"><span
-                                class="radio-box"></span><span>Так</span></label>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q7" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q7" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q7" value="3"><span class="radio-box"></span><span>Так</span></label>
                     </div>
                 </td>
             </tr>
             <tr data-q="8">
                 <td class="q-num">8</td>
-                <td class="q-text"><strong>Вичерпуєшся після спілкування — навіть якщо все пройшло добре?</strong>
+                <td class="q-text">
+                    <strong>Вичерпуєшся після спілкування — навіть якщо все пройшло добре?</strong>
                     <span class="q-note">все було добре — але після хочеться лягти і нікого не бачити</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q8" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q8" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q8" value="3"><span
-                                class="radio-box"></span><span>Так</span></label>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q8" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q8" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q8" value="3"><span class="radio-box"></span><span>Так</span></label>
                     </div>
                 </td>
             </tr>
             <tr data-q="9">
                 <td class="q-num">9</td>
-                <td class="q-text"><strong>Є тема в якій ти знаєш надзвичайно багато і важко зупинитись говорити
-                        про
-                        неї?</strong>
-                    <span class="q-note">одна тема — знаєш все і можеш говорити
-                        годинами</span>
+                <td class="q-text">
+                    <strong>Є тема в якій ти знаєш надзвичайно багато і важко зупинитись говорити про неї?</strong>
+                    <span class="q-note">одна тема — знаєш все і можеш говорити годинами</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q9" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q9" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q9" value="3"><span
-                                class="radio-box"></span><span>Так</span></label>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q9" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q9" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q9" value="3"><span class="radio-box"></span><span>Так</span></label>
                     </div>
                 </td>
             </tr>
             <tr data-q="10">
                 <td class="q-num">10</td>
-                <td class="q-text"><strong>Непередбачені зміни планів — це стрес, а не просто незручність?</strong>
-
-                    <span class="q-note">плани змінились — це не
-                        просто незручно, це реально важко</span>
+                <td class="q-text">
+                    <strong>Непередбачені зміни планів — це стрес, а не просто незручність?</strong>
+                    <span class="q-note">плани змінились — це не просто незручно, це реально важко</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q10" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q10" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q10" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q10" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q10" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q10" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
         </table>
+
         <!-- DYSLEXIA -->
-        <div class="section-hdr" style="background:linear-gradient(90deg, var(--c-dys), transparent)">📖 Dyslexie /
-            Dyslexia / Дислексія (11–15)</div>
+        <div class="section-hdr" style="background:linear-gradient(90deg, var(--c-dys), transparent)">📖 Дислексія (Dyslexia) (11–15)</div>
         <table class="q-table">
             <tr data-q="11">
                 <td class="q-num">11</td>
-                <td class="q-text"><strong>Під час читання
-                        рядки або слова "зливаються", губиш місце?</strong>
+                <td class="q-text">
+                    <strong>Під час читання рядки або слова "зливаються", губиш місце?</strong>
                     <span class="q-note">рядки ніби стрибують — важко відстежити де читав</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q11" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q11" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q11" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q11" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q11" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q11" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="12">
                 <td class="q-num">12</td>
-                <td class="q-text"><strong>Треба перечитати кілька разів щоб зрозуміли — слова є, зміст не
-                        складається?</strong>
-                    <span class="q-note">слова є — але зміст не складається, перечитуєш
-                        кілька разів</span>
+                <td class="q-text">
+                    <strong>Треба перечитати кілька разів щоб зрозуміти — слова є, зміст не складається?</strong>
+                    <span class="q-note">слова є — але зміст не складається, перечитуєш кілька разів</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q12" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q12" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q12" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q12" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q12" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q12" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="13">
                 <td class="q-num">13</td>
-                <td class="q-text"><strong>Набагато
-                        краще сприймаєш інформацію на слух ніж письмово?</strong>
-                    <span class="q-note">на слух розумієш одразу — письмово
-                        набагато важче</span>
+                <td class="q-text">
+                    <strong>Набагато краще сприймаєш інформацію на слух ніж письмово?</strong>
+                    <span class="q-note">на слух розумієш одразу — письмово набагато важче</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q13" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q13" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q13" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q13" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q13" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q13" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="14">
                 <td class="q-num">14</td>
-                <td class="q-text"><strong>Плутаєш схожі
-                        букви або переставляєш їх місцями при написанні?</strong>
+                <td class="q-text">
+                    <strong>Плутаєш схожі букви або переставлєш їх місцями при написанні?</strong>
                     <span class="q-note">б і д, п і р — плутаєш або дзеркалиш букви</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q14" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q14" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q14" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q14" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q14" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q14" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="15">
                 <td class="q-num">15</td>
-                <td class="q-text"><strong>Труднощі знайти потрібне слово коли говориш, хоч воно є в
-                        голові?</strong>
+                <td class="q-text">
+                    <strong>Труднощі знайти потрібне слово коли говориш, хоч воно є в голові?</strong>
                     <span class="q-note">слово є в голові — але не виходить коли треба</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q15" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q15" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q15" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q15" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q15" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q15" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
         </table>
@@ -1259,225 +1217,202 @@
     <!-- PAGE 2: QUESTIONS 16-28 -->
     <div class="page" id="page1b">
         <div class="p-header">
-            <h1 style="font-size: 14pt; margin: 0;">INFINITY BRAVES</h1>
-            <div class="sub">Screening (Fortsetzung) · Screening (continued) · Скринінг (продовження)</div>
+            <h1 style="font-size: 16pt; margin: 0;">INFINITY BRAVES</h1>
+            <div class="sub">Скринінг нейровідмінності (продовження)</div>
+        </div>
 
-        </div>
         <!-- DYSCALCULIA -->
-        <div class="section-hdr" style="background:linear-gradient(90deg, var(--c-disc), transparent)">🔢 Dyskalkulie /
-            Dyscalculia / Дискалькулія (16–20)
-        </div>
+        <div class="section-hdr" style="background:linear-gradient(90deg, var(--c-disc), transparent)">🔢 Дискалькулія (Dyscalculia) (16–20)</div>
         <table class="q-table">
             <tr data-q="16">
                 <td class="q-num">16</td>
-                <td class="q-text"><strong>Важко порахувати у голові навіть
-                        прості суми?</strong>
+                <td class="q-text">
+                    <strong>Важко порахувати у голові навіть прості суми?</strong>
                     <span class="q-note">7 + 8 в голові? Потрібні пальці або папір</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q16" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q16" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q16" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q16" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q16" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q16" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="17">
                 <td class="q-num">17</td>
-                <td class="q-text"><strong>Часто плутаєш ліво і право або
-                        губишся у просторі?</strong>
+                <td class="q-text">
+                    <strong>Часто плутаєш ліво і право або губишся у просторі?</strong>
                     <span class="q-note">ліво і право — завжди треба думати</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q17" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q17" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q17" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q17" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q17" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q17" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="18">
                 <td class="q-num">18</td>
-                <td class="q-text"><strong>Оцінити скільки
-                        часу займе справа — для тебе майже нереально?</strong>
+                <td class="q-text">
+                    <strong>Оцінити скільки часу займе справа — для тебе майже нереально?</strong>
                     <span class="q-note">завдання на 10 хв? Оцінюєш 1 хв або 2 години</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q18" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q18" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q18" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q18" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q18" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q18" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="19">
                 <td class="q-num">19</td>
-                <td class="q-text"><strong>Рахунки, бюджет, решта в магазині — постійне джерело стресу?</strong>
-                    <span class="q-note">перевірити чек, порахувати решту — стресовий
-                        момент</span>
+                <td class="q-text">
+                    <strong>Рахунки, бюджет, решта в магазині — постійне джерело стресу?</strong>
+                    <span class="q-note">перевірити чек, порахувати решту — стресовий момент</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q19" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q19" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q19" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q19" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q19" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q19" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="20">
                 <td class="q-num">20</td>
-                <td class="q-text"><strong>Телефонні номери, дати, PIN-коди важко запам'ятати навіть після
-                        повторень?</strong>
+                <td class="q-text">
+                    <strong>Телефонні номери, дати, PIN-коди важко запам'ятати навіть після повторень?</strong>
                     <span class="q-note">номер телефону, пін — вивчаєш, але він зникає</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q20" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q20" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q20" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q20" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q20" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q20" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
         </table>
 
         <!-- DYSPRAXIA -->
-        <div class="section-hdr" style="background:linear-gradient(90deg, var(--c-dcd), transparent)">🤸 Dyspraxie /
-            Dyspraxia / Диспраксія (21–24)</div>
+        <div class="section-hdr" style="background:linear-gradient(90deg, var(--c-dcd), transparent)">🤸 Диспраксія / Розлад координації (Dyspraxia) (21–24)</div>
         <table class="q-table">
             <tr data-q="21">
                 <td class="q-num">21</td>
-                <td class="q-text"><strong>Часто вдаряєшся об меблі,
-                        роняєш речі або "не вписуєшся"?</strong>
+                <td class="q-text">
+                    <strong>Часто вдаряєшся об меблі, роняєш речі або "не вписуєшся"?</strong>
                     <span class="q-note">одвірки, кути столів, стільці — збираєш синці</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q21" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q21" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q21" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q21" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q21" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q21" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="22">
                 <td class="q-num">22</td>
-                <td class="q-text"><strong>Велосипед, шнурки, водіння давались набагато важче ніж
-                        іншим?</strong>
+                <td class="q-text">
+                    <strong>Велосипед, шнурки, водіння давались набагато важче ніж іншим?</strong>
                     <span class="q-note">інші навчились за годину — у тебе пішли тижні</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q22" value="1"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q22" value="2"><span
-                                class="radio-box"></span><span>Трохи</span></label><label
-                            class="radio-label"><input type="radio" name="q22" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q22" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q22" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q22" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="23">
                 <td class="q-num">23</td>
-                <td class="q-text"><strong>Кімната,
-                        сумка, стіл — завжди хаос, хоч ти і намагаєшся?</strong>
+                <td class="q-text">
+                    <strong>Кімната, сумка, стіл — завжди хаос, хоч ти і намагаєшся?</strong>
                     <span class="q-note">прибираєш — але через годину знову хаос</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q23" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q23" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q23" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q23" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q23" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q23" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="24">
                 <td class="q-num">24</td>
-                <td class="q-text"><strong>Говорити і писати
-                        одночасно — реально складно?</strong>
-                    <span class="q-note">хтось говорить поки пишеш — зтрачаєш і те, і те</span>
+                <td class="q-text">
+                    <strong>Говорити і писати одночасно — реально складно?</strong>
+                    <span class="q-note">хтось говорить поки пишеш — втрачаєш і те, і те</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q24" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q24" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q24" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q24" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q24" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q24" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
         </table>
 
-
         <!-- CPTSD -->
-        <div class="section-hdr" style="background:linear-gradient(90deg, var(--c-ptsd), transparent)">🌊 C-PTSD /
-            Травма / Trauma (25–28)</div>
+        <div class="section-hdr" style="background:linear-gradient(90deg, var(--c-ptsd), transparent)">🌊 К-ПТСР / Комплексна травма (C-PTSD) (25–28)</div>
         <table class="q-table">
             <tr data-q="25">
                 <td class="q-num">25</td>
-                <td class="q-text"><strong>Постійно "чекаєш підвоху"
-                        навіть коли все добре?</strong>
+                <td class="q-text">
+                    <strong>Постійно "чекаєш підвоху" навіть коли все добре?</strong>
                     <span class="q-note">навіть коли все добре — чекаєш на підвох</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q25" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q25" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q25" value="3"><span
-                                class="radio-box"></span><span>Так</span></label>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q25" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q25" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q25" value="3"><span class="radio-box"></span><span>Так</span></label>
                     </div>
                 </td>
             </tr>
             <tr data-q="26">
                 <td class="q-num">26</td>
-                <td class="q-text"><strong>В стресових ситуаціях "вимикаєшся" або реагуєш набагато сильніше ніж
-                        ситуація?</strong>
+                <td class="q-text">
+                    <strong>В стресових ситуаціях "вимикаєшся" або реагуєш набагато сильніше ніж вимагає ситуація?</strong>
                     <span class="q-note">в стресі або завмираєш — або вибухаєш, середнього немає</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q26" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q26" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q26" value="3"><span
-                                class="radio-box"></span><span>Так</span></label>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q26" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q26" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q26" value="3"><span class="radio-box"></span><span>Так</span></label>
                     </div>
                 </td>
             </tr>
             <tr data-q="27">
                 <td class="q-num">27</td>
-                <td class="q-text"><strong>Тіло реагує фізично на стрес — серце, задуха, заніміння — без
-                        явної
-                        причини?</strong>
+                <td class="q-text">
+                    <strong>Тіло реагує фізично на стрес — серце, задуха, заніміння — без явної причини?</strong>
                     <span class="q-note">серце пришвидшується, важко дихати — без видимої причини</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q27" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q27" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q27" value="3"><span
-                                class="radio-box"></span><span>Так</span></label>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q27" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q27" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q27" value="3"><span class="radio-box"></span><span>Так</span></label>
                     </div>
                 </td>
             </tr>
             <tr data-q="28">
                 <td class="q-num">28</td>
-                <td class="q-text"><strong>Є теми або
-                        спогади яких уникаєш — занадто важко навіть думати про них?</strong>
+                <td class="q-text">
+                    <strong>Є теми або спогади яких уникаєш — занадто важко навіть думати про них?</strong>
                     <span class="q-note">певні місця, люди чи теми — уникаєш їх</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q28" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q28" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q28" value="3"><span
-                                class="radio-box"></span><span>Так</span></label>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q28" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q28" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q28" value="3"><span class="radio-box"></span><span>Так</span></label>
                     </div>
                 </td>
             </tr>
@@ -1487,440 +1422,379 @@
     <!-- PAGE 3: QUESTIONS 29-40 -->
     <div class="page" id="page1c">
         <div class="p-header">
-            <h1 style="font-size: 14pt; margin: 0;">INFINITY BRAVES</h1>
-            <div class="sub">Screening (Fortsetzung) · Screening (continued) · Скринінг (продовження)</div>
-
+            <h1 style="font-size: 16pt; margin: 0;">INFINITY BRAVES</h1>
+            <div class="sub">Скринінг нейровідмінності (продовження)</div>
         </div>
+
         <!-- ANXIETY -->
-        <div class="section-hdr" style="background:linear-gradient(90deg, var(--c-anx), transparent)">😰 Angststörung /
-            Anxiety / Тривожність (29–32)</div>
+        <div class="section-hdr" style="background:linear-gradient(90deg, var(--c-anx), transparent)">😰 Тривожність / Тривожний розлад (Anxiety) (29–32)</div>
         <table class="q-table">
             <tr data-q="29">
                 <td class="q-num">29</td>
-                <td class="q-text"><strong>Хвилюєшся про речі на які не можеш вплинути — і не можеш просто
-                        "перестати"?</strong>
+                <td class="q-text">
+                    <strong>Хвилюєшся про речі на які не можеш вплинути — і не можеш просто "перестати"?</strong>
                     <span class="q-note">хвилюєшся про речі на які не можеш вплинути — і не можеш зупинитись</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q29" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q29" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q29" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q29" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q29" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q29" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="30">
                 <td class="q-num">30</td>
-                <td class="q-text"><strong>Перед важливим днем прокручуєш у голові всі можливі
-                        сценарії — особливо вночі?</strong>
+                <td class="q-text">
+                    <strong>Перед важливим днем прокручуєш у голові всі сценарії — особливо вночі?</strong>
                     <span class="q-note">втомлений — але голова не зупиняється</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q30" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q30" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q30" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q30" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q30" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q30" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="31">
                 <td class="q-num">31</td>
-                <td class="q-text"><strong>Важко розслабитись і "просто бути" — відчуваєш що постійно
-                        треба щось
-                        робити?</strong>
-                    <span class="q-note">напруга — плечі, щелепа, живіт — без
-                        причини</span>
+                <td class="q-text">
+                    <strong>Важко розслабитись і "просто бути" — відчуваєш що постійно треба щось робити?</strong>
+                    <span class="q-note">напруга — плечі, щелепа, живіт — без причини</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q31" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q31" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q31" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q31" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q31" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q31" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="32">
                 <td class="q-num">32</td>
-                <td class="q-text"><strong>Уникаєш певних ситуацій або людей бо передбачаєш що буде погано?</strong>
-
-                    <span class="q-note">написати листа, зателефонувати — відчувається як щось
-                        велетне</span>
+                <td class="q-text">
+                    <strong>Уникаєш певних ситуацій або людей бо передбачаєш що буде погано?</strong>
+                    <span class="q-note">написати листа, зателефонувати — відчувається як щось величезне</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q32" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q32" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q32" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q32" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q32" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q32" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
         </table>
 
         <!-- OCD -->
-        <div class="section-hdr" style="background:linear-gradient(90deg, var(--c-ocd), transparent)">🔁 Zwangsstörung /
-            OCD / ОКР (33–36)</div>
+        <div class="section-hdr" style="background:linear-gradient(90deg, var(--c-ocd), transparent)">🔁 ОКР (OCD) / Обсесивно-компульсивний розлад (33–36)</div>
         <table class="q-table">
             <tr data-q="33">
                 <td class="q-num">33</td>
-                <td class="q-text"><strong>Думки
-                        яких не хочеш — повертаються знову і знову, не можеш позбутись?</strong>
-                    <span class="q-note">треба перевірити, помити — інакше відчуття не
-                        відпускає</span>
+                <td class="q-text">
+                    <strong>Думки яких не хочеш — повертаються знову і знову, не можеш позбутись?</strong>
+                    <span class="q-note">треба перевірити, помити — інакше відчуття не відпускає</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q33" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q33" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q33" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q33" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q33" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q33" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="34">
                 <td class="q-num">34</td>
-                <td class="q-text"><strong>Перевіряєш кілька разів: двері, плита, пристрій — і все одно не
-                        впевнений?</strong>
+                <td class="q-text">
+                    <strong>Перевіряєш кілька разів: двері, плита, пристрій — і все одно не впевнений?</strong>
                     <span class="q-note">одна і та ж думка крутиться по колу — не можеш зупинити</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q34" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q34" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q34" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q34" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q34" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q34" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="35">
                 <td class="q-num">35</td>
-                <td class="q-text"><strong>Внутрішній тиск робити речі певним чином — інакше відчуття що "щось не
-                        так"?</strong>
+                <td class="q-text">
+                    <strong>Внутрішній тиск робити речі певним чином — інакше відчуття що "щось не так"?</strong>
                     <span class="q-note">перевірив тричі — перевіряєш четвертий</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q35" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q35" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q35" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q35" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q35" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q35" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="36">
                 <td class="q-num">36</td>
-                <td class="q-text"><strong>Відчуваєш відповідальність за те щоб нічого поганого
-                        не трапилось — навіть
-                        нелогічно?</strong>
-                    <span class="q-note">крива лінія, неправильний звук — фізичний
-                        дискомфорт</span>
+                <td class="q-text">
+                    <strong>Відчуваєш відповідальність за те щоб нічого поганого не трапилось — навіть нелогічно?</strong>
+                    <span class="q-note">крива лінія, неправильний звук — фізичний дискомфорт</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q36" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q36" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q36" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q36" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q36" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q36" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
         </table>
 
         <!-- SENSORY -->
-        <div class="section-hdr" style="background:linear-gradient(90deg, var(--c-sen), transparent)">👂 Sensorik /
-            Sensory / Сенсорна обробка (37–40)</div>
+        <div class="section-hdr" style="background:linear-gradient(90deg, var(--c-sen), transparent)">👂 Особливості сенсорної інтеграції (Sensory Processing) (37–40)</div>
         <table class="q-table">
             <tr data-q="37">
                 <td class="q-num">37</td>
-                <td class="q-text"><strong>Місця з людьми, звуками або яскравим світлом виснажують
-                        фізично?</strong>
-                    <span class="q-note">синтетика, ярлики, груба тканина — нестерпно на
-                        шкірі</span>
+                <td class="q-text">
+                    <strong>Місця з людьми, звуками або яскравим світлом виснажують фізично?</strong>
+                    <span class="q-note">переповнене метро, гучне кафе — виходиш виснаженим</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q37" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q37" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q37" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q37" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q37" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q37" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="38">
                 <td class="q-num">38</td>
-                <td class="q-text"><strong>Певний одяг, швів або тканина — це тортура а не просто дискомфорт?</strong>
-
-                    <span class="q-note">переповнене метро, гучне кафе — виходиш виснаженим</span>
+                <td class="q-text">
+                    <strong>Певний одяг, шви або тканина — це тортура, а не просто дискомфорт?</strong>
+                    <span class="q-note">синтетика, ярлики, груба тканина — нестерпно на шкірі</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q38" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q38" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q38" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q38" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q38" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q38" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="39">
                 <td class="q-num">39</td>
-                <td class="q-text"><strong>Не помічаєш що голодний, холодний або хворий — поки це не стає
-                        гостро?</strong>
+                <td class="q-text">
+                    <strong>Не помічаєш що голодний, холодний або хворий — поки це не стає гостро?</strong>
                     <span class="q-note">голод, холод, біль — помічаєш лише коли вже крайнє</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q39" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q39" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q39" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q39" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q39" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q39" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
             <tr data-q="40">
                 <td class="q-num">40</td>
-                <td class="q-text"><strong>Несподіваний дотик або гучний звук викликають сильну
-                        фізичну реакцію — страх,
-                        серцебиття?</strong>
-                    <span class="q-note">хтось торкнувся плеча — тіло реагує
-                        як на загрозу</span>
+                <td class="q-text">
+                    <strong>Несподіваний дотик або гучний звук викликають сильну фізичну реакцію — страх, серцебиття?</strong>
+                    <span class="q-note">хтось торкнувся плеча — тіло реагує як на загрозу</span>
                 </td>
                 <td class="a-col">
-                    <div class="radio-group"><label class="radio-label"><input type="radio" name="q40" value="3"><span
-                                class="radio-box"></span><span>Ні</span></label><label
-                            class="radio-label"><input type="radio" name="q40" value="2"><span
-                                class="radio-box"></span><span>Іноді</span></label><label
-                            class="radio-label"><input type="radio" name="q40" value="3"><span
-                                class="radio-box"></span><span>Так</span></label></div>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="q40" value="1"><span class="radio-box"></span><span>Ні</span></label>
+                        <label class="radio-label"><input type="radio" name="q40" value="2"><span class="radio-box"></span><span>Іноді</span></label>
+                        <label class="radio-label"><input type="radio" name="q40" value="3"><span class="radio-box"></span><span>Так</span></label>
+                    </div>
                 </td>
             </tr>
         </table>
-
     </div>
 
     <!-- PAGE 4: RESULTS + RIGHTS -->
     <div class="page" id="page2">
         <div class="p-header">
-            <h1 style="font-size: 14pt; margin: 0;">INFINITY BRAVES</h1>
-            <div class="sub">Dein Profil · Your Profile · Твій профіль</div>
-
+            <h1 style="font-size: 16pt; margin: 0;">INFINITY BRAVES</h1>
+            <div class="sub">Результати та юридичні права в Німеччині</div>
         </div>
 
-        <!-- Results panel (moved from page 1) -->
+        <!-- Results panel -->
         <div id="resultsPanel">
             <div id="resultsContent">
-                <div class="results-header">📊 Dein Profil / Your Profile / Твій профіль</div>
+                <div class="results-header">📊 Результати скринінгу нейровідмінності</div>
                 <div id="printTime" class="print-only print-time"></div>
 
                 <div class="bars" id="barsGrid" style="display:none"></div>
 
                 <div id="manualCalcGrid" class="manual-calc-grid">
-                    <div class="manual-title" style="font-size: 7.5pt; margin-bottom: 2px;">
-                        ✍️ Auswertung (Nur für Papierausdruck) / Scoring (Paper only) / Підрахунок:
+                    <div class="manual-title">
+                        ✍️ Ручний підрахунок балів (тільки для паперової версії):
                     </div>
-                    <div class="manual-desc" style="font-size: 7pt; line-height: 1.1; margin-bottom: 4px;">
-                        Zähle: <strong>Nein=1, Manchmal=2, Ja=3.</strong> | Count: <strong>No=1, Some=2, Yes=3.</strong>
-                        | Порахуйте: <strong>Ні=1, Іноді=2, Так=3.</strong>
+                    <div class="manual-desc">
+                        Порахуйте значення відповідей у кожній категорії: <strong>Ні = 1 бал, Іноді = 2 бали, Так = 3 бали.</strong>
                     </div>
 
-                    <table class="manual-table" style="margin-bottom: 2px;">
+                    <table class="manual-table">
                         <thead>
-                            <tr style="font-size: 7pt;">
-                                <td>Kategorie / Category</td>
-                                <td style="text-align: center;">Punkte</td>
-                                <td style="text-align: center;">Schlüssel / %</td>
+                            <tr>
+                                <td>Категорія скринінгу</td>
+                                <td style="text-align: center; width: 80px;">Бали</td>
+                                <td style="text-align: center; width: 180px;">Ключ оцінки</td>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td style="border-left: 3px solid var(--c-adhd);">Aufmerksamkeits-Defizit / ADHD / СДУГ
-                                    (1–5)</td>
+                                <td style="border-left: 4px solid var(--c-adhd); font-weight: 600;">Синдром дефіциту уваги та гіперактивності / СДУГ (ADHD) (1–5)</td>
                                 <td class="tc">____ / 15</td>
-                                <td class="tc key-col">🔴&gt;11 &nbsp; 🟡9‒11 &nbsp; 🟢&lt;9</td>
+                                <td class="tc key-col">🔴 &gt;11 &nbsp; 🟡 9‒11 &nbsp; 🟢 &lt;9</td>
                             </tr>
                             <tr>
-                                <td style="border-left: 3px solid var(--c-asd);">Autismus / ASD / Аутизм (6–10)</td>
+                                <td style="border-left: 4px solid var(--c-asd); font-weight: 600;">Розлади аутистичного спектра / РАС (ASD) (6–10)</td>
                                 <td class="tc">____ / 15</td>
-                                <td class="tc key-col">🔴&gt;11 &nbsp; 🟡9‒11 &nbsp; 🟢&lt;9</td>
+                                <td class="tc key-col">🔴 &gt;11 &nbsp; 🟡 9‒11 &nbsp; 🟢 &lt;9</td>
                             </tr>
                             <tr>
-                                <td style="border-left: 3px solid var(--c-dys);">Dyslexie / Dyslexia / Дислексія (11–15)
-                                </td>
+                                <td style="border-left: 4px solid var(--c-dys); font-weight: 600;">Дислексія (Dyslexia) (11–15)</td>
                                 <td class="tc">____ / 15</td>
-                                <td class="tc key-col">🔴&gt;11 &nbsp; 🟡9‒11 &nbsp; 🟢&lt;9</td>
+                                <td class="tc key-col">🔴 &gt;11 &nbsp; 🟡 9‒11 &nbsp; 🟢 &lt;9</td>
                             </tr>
                             <tr>
-                                <td style="border-left: 3px solid var(--c-disc);">Dyskalkulie / Dyscalculia /
-                                    Дискалькулія (16–20)</td>
+                                <td style="border-left: 4px solid var(--c-disc); font-weight: 600;">Дискалькулія (Dyscalculia) (16–20)</td>
                                 <td class="tc">____ / 15</td>
-                                <td class="tc key-col">🔴&gt;11 &nbsp; 🟡9‒11 &nbsp; 🟢&lt;9</td>
+                                <td class="tc key-col">🔴 &gt;11 &nbsp; 🟡 9‒11 &nbsp; 🟢 &lt;9</td>
                             </tr>
                             <tr>
-                                <td style="border-left: 3px solid var(--c-dcd);">Dyspraxie / Dyspraxia / Диспраксія
-                                    (21–24)</td>
+                                <td style="border-left: 4px solid var(--c-dcd); font-weight: 600;">Диспраксія / Розлад координації (Dyspraxia) (21–24)</td>
                                 <td class="tc">____ / 12</td>
-                                <td class="tc key-col">🔴&gt;9 &nbsp; 🟡7‒9 &nbsp; 🟢&lt;7</td>
+                                <td class="tc key-col">🔴 &gt;9 &nbsp; 🟡 7‒9 &nbsp; 🟢 &lt;7</td>
                             </tr>
                             <tr>
-                                <td style="border-left: 3px solid var(--c-ptsd);">Trauma / C-PTSD / Травmа (25–28)</td>
+                                <td style="border-left: 4px solid var(--c-ptsd); font-weight: 600;">Комплексний ПТСР / К-ПТСР (C-PTSD) (25–28)</td>
                                 <td class="tc">____ / 12</td>
-                                <td class="tc key-col">🔴&gt;9 &nbsp; 🟡7‒9 &nbsp; 🟢&lt;7</td>
+                                <td class="tc key-col">🔴 &gt;9 &nbsp; 🟡 7‒9 &nbsp; 🟢 &lt;7</td>
                             </tr>
                             <tr>
-                                <td style="border-left: 3px solid var(--c-anx);">Angststörung / Anxiety / Тривожність
-                                    (29–32)</td>
+                                <td style="border-left: 4px solid var(--c-anx); font-weight: 600;">Тривожність / Тривожний розлад (Anxiety) (29–32)</td>
                                 <td class="tc">____ / 12</td>
-                                <td class="tc key-col">🔴&gt;9 &nbsp; 🟡7‒9 &nbsp; 🟢&lt;7</td>
+                                <td class="tc key-col">🔴 &gt;9 &nbsp; 🟡 7‒9 &nbsp; 🟢 &lt;7</td>
                             </tr>
                             <tr>
-                                <td style="border-left: 3px solid var(--c-ocd);">Zwangsstörung / OCD / ОКР (33–36)</td>
+                                <td style="border-left: 4px solid var(--c-ocd); font-weight: 600;">Обсесивно-компульсивний розлад / ОКР (OCD) (33–36)</td>
                                 <td class="tc">____ / 12</td>
-                                <td class="tc key-col">🔴&gt;9 &nbsp; 🟡7‒9 &nbsp; 🟢&lt;7</td>
+                                <td class="tc key-col">🔴 &gt;9 &nbsp; 🟡 7‒9 &nbsp; 🟢 &lt;7</td>
                             </tr>
                             <tr>
-                                <td style="border-left: 3px solid var(--c-sen);">Sensorik / Sensory / Сенсорна (37–40)
-                                </td>
+                                <td style="border-left: 4px solid var(--c-sen); font-weight: 600;">Особливості сенсорної інтеграції (Sensory) (37–40)</td>
                                 <td class="tc">____ / 12</td>
-                                <td class="tc key-col">🔴&gt;9 &nbsp; 🟡7‒9 &nbsp; 🟢&lt;7</td>
+                                <td class="tc key-col">🔴 &gt;9 &nbsp; 🟡 7‒9 &nbsp; 🟢 &lt;7</td>
                             </tr>
                         </tbody>
                     </table>
 
-                    <div class="manual-legend"
-                        style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap; padding: 4px;">
-                        <span>🔴 Starke Hinweise / Сильні ознаки</span>
-                        <span>🟡 Hinweise vorhanden / Є ознаки</span>
-                        <span>🟢 Geringe Wahrscheinlichkeit / Низька ймовірність</span>
+                    <div class="manual-legend">
+                        <span>🔴 Висока ймовірність (сильні ознаки)</span> &nbsp;|&nbsp;
+                        <span>🟡 Середня ймовірність (є ознаки)</span> &nbsp;|&nbsp;
+                        <span>🟢 Низька ймовірність (слабкі ознаки)</span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="warn">⚠ Dies ist KEINE Diagnose — nur Screening / This is NOT a diagnosis — screening only / Це НЕ
-            діагноз — лише скринінг</div>
+        <div class="warn">⚠️ Цей тест є виключно попереднім скринінгом і НЕ замінює офіційний медичний діагноз лікаря!</div>
 
-        <div
-            style="font-size:7.5pt;color:var(--dgrey);margin:8px 0;line-height:1.5;border-left:3px solid var(--teal);padding-left:8px">
-            <strong style="color:var(--navy)">Mit offiziellem Befund erhältst du echte Rechte. / An official diagnosis
-                gives you real legal protections. / З офіційним діагнозом ти отримуєш реальні права.</strong><br>
-            <em>Gilt für alle deutschen Einwohner unabhängig von der Staatsbürgerschaft. / Valid for all German
-                residents regardless of citizenship. / Все нижче діє для всіх резидентів Німеччини незалежно від
-                громадянства.</em>
+        <div style="font-size:8pt; color:var(--dgrey); margin:10px 0; line-height:1.5; border-left:4px solid var(--teal); padding-left:12px">
+            <strong style="color:var(--navy); font-size:9pt">Офіційний висновок лікаря (Befund) дає вам реальні юридичні права в Німеччині.</strong><br>
+            <em>Діє для всіх жителів Німеччини незалежно від наявності німецького громадянства (включаючи українців з тимчасовим захистом).</em>
         </div>
 
+        <!-- Rights Grid -->
         <div class="rights-grid">
             <div class="rights-card">
-                <h4>📋 Anerkennung / Recognition / Офіційне визнання</h4>
+                <h4>📋 Державне визнання інвалідності</h4>
                 <ul>
-                    <li>Neurodivergenz = anerkannte Beeinträchtigung / State-recognised disability / Держава визнає
-                        нейровідмінність як обмеження</li>
-                    <li>Du bekommst einen Grad von 20–100 / You receive a grade 20–100 / Ти отримуєш «ступінь» від 20 до
-                        100</li>
-                    <li>Ab 50 Punkte — Schwerbehindertenausweis / 50+ points = disability benefits card / З балом 50+ —
-                        спеціальна картка пільг</li>
-                    <li>Antrag stellen wir gemeinsam / We help you apply together / Заявку подаємо разом</li>
+                    <li>Нейровідмінність може бути визнана обмеженням життєдіяльності (Beeinträchtigung)</li>
+                    <li>Встановлюється ступінь обмеження (Grad der Behinderung, GdB) від 20 до 100</li>
+                    <li>Зі ступенем від 50 видається посвідчення особи з важкою інвалідністю (Schwerbehindertenausweis)</li>
+                    <li>Infinity Braves безкоштовно допомагає розібратися та подати документи</li>
                 </ul>
             </div>
             <div class="rights-card">
-                <h4>⚖️ Gleichstellung / Equal conditions / Право на рівні умови</h4>
+                <h4>⚖️ Компенсація недоліків (Nachteilsausgleich)</h4>
                 <ul>
-                    <li>Mehr Zeit bei Prüfungen / More time in exams / Більше часу на іспит в університеті і школі</li>
-                    <li>Andere Prüfungsform möglich / Alternative exam formats / Можна здавати іспит в іншому форматі
-                    </li>
-                    <li>Arbeitsplatzanpassung / Workplace adaptations / На роботі — право на адаптацію до твоїх потреб
-                    </li>
-                    <li>Das ist keine Bevorzugung — das ist Gleichheit / Not a privilege — it's equality / Це не пільга
-                        — це рівність</li>
+                    <li>Додатковий час на складання іспитів у школах, університетах або на мовних курсах</li>
+                    <li>Можливість складати іспити в іншій формі (наприклад, усно замість письмово)</li>
+                    <li>Право на адаптацію робочого місця під ваші сенсорні та когнітивні потреби</li>
+                    <li>Це не поблажки чи привілеї, а створення рівних можливостей для всіх (Gleichheit)</li>
                 </ul>
             </div>
             <div class="rights-card">
-                <h4>💼 Bei der Arbeit / At Work / На роботі</h4>
+                <h4>💼 Права та захист на роботі</h4>
                 <ul>
-                    <li>Chef muss sich anpassen / Employer must accommodate you / Роботодавець зобов'язаний
-                        підлаштуватись під тебе</li>
-                    <li>+5 Urlaubstage pro Jahr / +5 paid vacation days/year / +5 додаткових днів відпустки щороку</li>
-                    <li>Stärkerer Kündigungsschutz / Harder to dismiss you / Тебе складніше звільнити без вагомих причин
-                    </li>
-                    <li>Technische Hilfsmittel / Technical aids covered / Право на спеціальне обладнання за рахунок
-                        держави</li>
+                    <li>Роботодавець зобов'язаний адаптувати робочі умови під ваші підтверджені потреби</li>
+                    <li>Право на додаткові +5 днів оплачуваної відпустки щороку</li>
+                    <li>Посилений захист від звільнення (потребує попередньої згоди інтеграційного офісу)</li>
+                    <li>Фінансування спеціального обладнання за рахунок держави (навушники, столи тощо)</li>
                 </ul>
             </div>
             <div class="rights-card">
-                <h4>💰 Finanzielle Hilfe / Financial support / Фінансова підтримка</h4>
+                <h4>💰 Фінансова допомога та підтримка</h4>
                 <ul>
-                    <li>Jobcenter-Unterstützung mit Behinderungsgrad / Job support with disability grade / Допомога з
-                        пошуком і утриманням роботи</li>
-                    <li>Coaching-Gutscheine / Coaching vouchers / Ваучери на коучинг і навчання (AVGS)</li>
-                    <li>Eingliederungshilfe / Integration assistance / Допомога з інтеграцією в суспільство</li>
-                    <li>Teilhabeleistungen / Participation support payments / Виплати на повноцінну участь в житті</li>
+                    <li>Спеціальна підтримка від Центру зайнятості (Jobcenter) з урахуванням обмежень здоров'я</li>
+                    <li>Отримання ваучерів (AVGS) на безкоштовний професійний коучинг та інтеграцію</li>
+                    <li>Державна допомога з інтеграції (Eingliederungshilfe) для оплати асистентів чи терапії</li>
+                    <li>Соціальні виплати на участь у суспільному житті (Teilhabeleistungen)</li>
                 </ul>
             </div>
             <div class="rights-card">
-                <h4>🏥 GKV übernimmt / Insurance covers / Страховка покриває</h4>
+                <h4>🏥 Покриття касою страхування (GKV)</h4>
                 <ul>
-                    <li>Neurodivergenz-Diagnostik kostenlos / Neurodivergence diagnosis free / Діагностику
-                        нейровідмінності безкоштовно</li>
-                    <li>Therapie, Ergotherapie, Logopädie / Therapy, OT, speech therapy / Терапія, ерготерапія, логопед
-                    </li>
-                    <li>Medikamente auf Rezept (~5€) / Prescription meds (~5€) / Ліки за рецептом (~5€ доплата)</li>
-                    <li>Soziale Begleitung / Social support services / Соціальна підтримка та супровід</li>
+                    <li>Офіційна діагностика у лікарів є повністю безкоштовною та покривається касою</li>
+                    <li>Покриття витрат на психотерапію, ерготерапію та логопеда за направленням лікаря</li>
+                    <li>Необхідні ліки виписуються за рецептом (доплата становить лише близько 5-10 євро)</li>
+                    <li>Можливість отримання безкоштовного соціального супроводу (soziale Begleitung)</li>
                 </ul>
             </div>
             <div class="rights-card">
-                <h4>🌍 Für Migranten / For migrants / Для мігрантів</h4>
+                <h4>🌍 Спеціально для мігрантів</h4>
                 <ul>
-                    <li>Alle Aufenthaltstitel / Any residence permit / Права діють з будь-яким дозволом на проживання
-                    </li>
-                    <li>Flüchtlingsstatus kein Hindernis / Refugee status is no barrier / Статус біженця — не перешкода
-                    </li>
-                    <li>Dolmetscher ist Pflicht / Translator is mandatory / Держустанови зобов'язані дати перекладача
-                    </li>
-                    <li>Wir helfen mit Dokumenten / We help with paperwork / Infinity Braves допомагає з документами
-                        (DE/EN/UA)</li>
+                    <li>Усі права діють незалежно від типу посвідки на проживання (Aufenthaltstitel)</li>
+                    <li>Тимчасовий захист (Параграф 24) та статус біженця дають рівні права на підтримку</li>
+                    <li>Держустанови зобов'язані безкоштовно надати перекладача на медичних комісіях</li>
+                    <li>Infinity Braves допомагає з перекладом, заповненням анкет та комунікацією</li>
                 </ul>
             </div>
         </div>
 
-        <div
-            style="margin:4px 0;background:var(--lgrey);border-radius:4px;padding:4px 8px;font-size:7.2pt;color:var(--dgrey);line-height:1.2">
-            <strong style="color:var(--navy);font-size:7.5pt">🗺 Weg zur Diagnose / Path to diagnosis / Шлях до
-                діагнозу</strong><br>
-            1. 🇩🇪 Hausarzt → Überweisung / Family doctor → referral / Сімейний лікар → направлення<br>
-            2. 🇩🇪 Facharzt (Psychiater/Praxis) 6–18 Mo. / Specialist (Psychiatrist) 6–18 months / Психіатр (черга 6–18
-            міс.)<br>
-            3. ✅ Infinity Braves hilft Spezialisten zu finden / We help find specialists / Допомагаємо знайти фахівців
+        <div style="margin:6px 0; background:var(--lgrey); border-radius:8px; padding:8px 12px; font-size:8.2pt; color:var(--dgrey); line-height:1.4">
+            <strong style="color:var(--navy); font-size:9pt">🗺️ Кроки до отримання офіційного діагнозу в Німеччині:</strong><br>
+            1. 🇩🇪 <strong>Сімейний лікар (Hausarzt)</strong> → розкажіть про скарги та отримайте направлення (Überweisung) до фахівця.<br>
+            2. 🇩🇪 <strong>Лікар-спеціаліст (Facharzt / Psychiatrische Praxis)</strong> → запишіться на діагностику (черга очікування складає 6–18 міс.).<br>
+            3. ✅ <strong>Infinity Braves</strong> допомагає знайти клініки та лікарів із коротшими чергами очікування.
         </div>
 
         <div class="contact">
-            <div style="display:flex; align-items:center; gap:12px">
+            <div style="display:flex; align-items:center; gap:16px; flex-wrap: wrap;">
                 <img id="qr-code-img"
-                    src="https://api.qrserver.com/v1/create-qr-code/?size=128x128&data=https://t.me/+R8UPWvAwrD85ZjYy"
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=128x128&data=https://t.me/%2BR8UPWvAwrD85ZjYy"
                     alt="QR Code">
                 <div>
-                    <div style="font-size:7pt;opacity:.7;margin-bottom:3px">✨ ALLES KOSTENLOS / ALL FREE / ВСЕ
-                        БЕЗКОШТОВНО</div>
-                    <div style="font-size:11pt;font-weight:900">🚀 ПРИЄДНУЙСЯ</div>
-                    <a href="https://t.me/+R8UPWvAwrD85ZjYy">t.me/+R8UPWvAwrD85ZjYy</a>
-                    <div class="langs-sm">Telegram · Онлайн · Безкоштовно</div>
+                    <div style="font-size:7.5pt; opacity:.8; margin-bottom:4px; font-weight: 700; letter-spacing: 0.5px;">✨ УСЕ БЕЗКОШТОВНО</div>
+                    <div style="font-size:12pt; font-weight:900; line-height: 1.2; margin-bottom: 2px;">🚀 ПРИЄДНУЙСЯ ДО СПІЛЬНОТИ</div>
+                    <a href="https://t.me/+R8UPWvAwrD85ZjYy" target="_blank">t.me/+R8UPWvAwrD85ZjYy</a>
+                    <div class="langs-sm">Telegram-чат підтримки та взаємодопомоги в Німеччині</div>
                 </div>
             </div>
 
-            <div
-                style="flex: 1; margin: 0 15px; font-size: 7.5pt; font-weight: 800; text-align: center; border-left: 1px solid rgba(255,255,255,0.3); padding-left: 10px;">
+            <div class="contact-mid-text">
                 Ми об'єднуємось, бо система не готова до нас. Разом — ми сильніші.
             </div>
 
-            <div style="display:flex; align-items:center; gap:10px">
-                <img src="branding/logo.png" alt="Logo" style="height:60px">
+            <div style="display:flex; align-items:center; gap:10px" class="no-print">
+                <img src="branding/logo.png" alt="Logo" style="height:60px; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.15));" onerror="this.style.display='none'">
             </div>
         </div>
-
-
     </div>
 
-    <button class="print-btn no-print" onclick="window.print()">🖨️ Друкувати</button>
+    <button class="print-btn no-print" onclick="validateAndPrint()">🖨️ Друкувати результати</button>
 
     <script>
         const TOTAL = 40;
@@ -1936,11 +1810,10 @@
             { id: 'sen', label: 'Сенсорна інтеграція', qs: [37, 38, 39, 40], color: 'var(--c-sen)' },
         ];
 
-        // Removed dynamic table generation.
         function getScore(qs) {
             return qs.reduce((s, n) => {
                 const c = document.querySelector(`input[name="q${n}"]:checked`);
-                return s + (c ? parseFloat(c.value) : 0);
+                return s + (c ? parseInt(c.value) : 0);
             }, 0);
         }
 
@@ -1952,36 +1825,68 @@
 
         function levelClassAndLabel(score, qsLength) {
             if (qsLength >= 5) {
-                if (score >= 12) return { cls: 'high', label: '🔴 Сильно' };
-                if (score >= 9) return { cls: 'mid', label: '🟡 Середньо' };
-                return { cls: 'low', label: '🟢 Низько' };
+                if (score >= 12) return { cls: 'high', label: '🔴 Висока ймовірність' };
+                if (score >= 9) return { cls: 'mid', label: '🟡 Середня ймовірність' };
+                return { cls: 'low', label: '🟢 Низька ймовірність' };
             } else {
-                if (score >= 10) return { cls: 'high', label: '🔴 Сильно' };
-                if (score >= 7) return { cls: 'mid', label: '🟡 Середньо' };
-                return { cls: 'low', label: '🟢 Низько' };
+                if (score >= 10) return { cls: 'high', label: '🔴 Висока ймовірність' };
+                if (score >= 7) return { cls: 'mid', label: '🟡 Середня ймовірність' };
+                return { cls: 'low', label: '🟢 Низька ймовірність' };
             }
+        }
+
+        function getUnansweredList() {
+            const list = [];
+            for (let i = 1; i <= TOTAL; i++) {
+                if (!document.querySelector(`input[name="q${i}"]:checked`)) {
+                    list.push(i);
+                }
+            }
+            return list;
         }
 
         function updateResults() {
             const answered = countAnswered();
             const panel = document.getElementById('resultsPanel');
             const banner = document.getElementById('valBanner');
-            const intro = document.getElementById('introNote');
             const resultsContent = document.getElementById('resultsContent');
+            const stickyCount = document.getElementById('stickyCount');
+            const stickyFill = document.getElementById('stickyFill');
 
-            for (let i = 1; i <= TOTAL; i++) {
-                const row = document.querySelector(`tr[data-q="${i}"]`);
-                if (row) row.style.background = document.querySelector(`input[name="q${i}"]:checked`) ? '#f0f8f0' : '';
+            // Update sticky progress bar
+            if (stickyCount) stickyCount.textContent = answered;
+            if (stickyFill) {
+                const pct = Math.round((answered / TOTAL) * 100);
+                stickyFill.style.width = pct + '%';
             }
 
-            if (answered > 0 && intro) intro.style.display = 'block';
+            // Highlight answered question rows
+            for (let i = 1; i <= TOTAL; i++) {
+                const row = document.querySelector(`tr[data-q="${i}"]`);
+                if (row) {
+                    const isChecked = document.querySelector(`input[name="q${i}"]:checked`);
+                    if (isChecked) {
+                        row.style.background = '#f0f8f0';
+                        row.style.borderLeft = '4px solid #a3d9a5';
+                    } else {
+                        row.style.background = '';
+                        row.style.borderLeft = '';
+                    }
+                }
+            }
 
             const manual = document.getElementById('manualCalcGrid');
             const grid = document.getElementById('barsGrid');
 
             if (answered < TOTAL) {
                 if (panel) panel.classList.remove('visible');
-                if (answered > 0 && banner) banner.classList.add('show');
+                
+                // Show banner only if they started answering but haven't finished
+                if (answered > 0 && banner) {
+                    banner.classList.add('show');
+                    const missing = getUnansweredList();
+                    document.getElementById('valMissingList').textContent = missing.join(', ');
+                }
 
                 if (manual) manual.style.display = 'block';
                 if (grid) grid.style.display = 'none';
@@ -1989,9 +1894,9 @@
                 return;
             }
 
+            // Test is fully completed
             if (banner) banner.classList.remove('show');
             if (panel) panel.classList.add('visible');
-
             if (manual) manual.style.display = 'none';
             if (!grid) return;
 
@@ -2000,39 +1905,56 @@
             PROFILES.forEach(p => {
                 const score = getScore(p.qs);
                 const res = levelClassAndLabel(score, p.qs.length);
-                const widthPct = Math.round((score / (p.qs.length * 3)) * 100) + '%';
+                const maxPossible = p.qs.length * 3;
+                const widthPct = Math.round((score / maxPossible) * 100) + '%';
 
                 grid.innerHTML += `
                     <div class="bar-row">
-                        <div class="bar-label"><span>${p.label}</span><span style="font-weight:600; font-size:6.5pt">${res.label}</span></div>
-                        <div class="bar-track"><div class="bar-fill ${res.cls}" style="width:${widthPct};background:${p.color}"></div></div>
+                        <div class="bar-label">
+                            <span class="cat-title">${p.label}</span>
+                            <span class="severity-badge ${res.cls}">${res.label}</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:${widthPct}; background:${p.color}"></div>
+                        </div>
                     </div>`;
             });
+        }
+
+        function validateAndPrint() {
+            const answered = countAnswered();
+            if (answered < TOTAL) {
+                // Force update results to show banner and lists
+                updateResults();
+                const banner = document.getElementById('valBanner');
+                if (banner) {
+                    banner.classList.add('show');
+                    const missing = getUnansweredList();
+                    document.getElementById('valMissingList').textContent = missing.join(', ');
+                    banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                
+                // Specifically highlight unanswered rows in red warning style
+                for (let i = 1; i <= TOTAL; i++) {
+                    const row = document.querySelector(`tr[data-q="${i}"]`);
+                    if (row && !document.querySelector(`input[name="q${i}"]:checked`)) {
+                        row.style.background = '#fef2f2';
+                        row.style.borderLeft = '4px solid #ef4444';
+                    }
+                }
+                return;
+            }
+            window.print();
         }
 
         document.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', updateResults));
 
         window.addEventListener('beforeprint', () => {
             const now = new Date();
-            const ts = now.toLocaleDateString('de-DE') + ' ' + now.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+            const ts = now.toLocaleDateString('uk-UA') + ' ' + now.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
             const el = document.getElementById('printTime');
-            if (el) el.textContent = '📅 Gedruckt / Printed / Надруковано: ' + ts;
+            if (el) el.textContent = '📅 Надруковано: ' + ts;
         });
-
-        // Removed dynamic DOM replacement for radio labels.
-
-        // DOM reorder: move UA text (em) to the end in each q-text cell if not already
-        document.querySelectorAll('.q-text').forEach(td => {
-            const em = td.querySelector('em'); // Original code put DE/EN in em, UA in plain text.
-            // We need to swap them: DE/EN in bold/plain, UA in italics (em) at the end.
-            // This is easier to handle by replacing the HTML statically later, but for now we adjust DOM logic.
-            // Actually, the HTML already has UA first, then `<em>` for DE/EN.
-            // We shouldn't rely on JS for this reordering if we are going to rewrite the HTML anyway.
-            // I will remove this JS reorder block and rewrite the HTML tr's directly.
-        });
-
-        // Inject trilingual notes into all question rows (DE / EN / UA)
-        // Removed dynamic NOTES injection.
     </script>
 </body>
 
