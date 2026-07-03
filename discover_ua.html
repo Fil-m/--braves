@@ -1924,25 +1924,28 @@
         function validateAndPrint() {
             const answered = countAnswered();
             if (answered < TOTAL) {
-                // Force update results to show banner and lists
-                updateResults();
-                const banner = document.getElementById('valBanner');
-                if (banner) {
-                    banner.classList.add('show');
-                    const missing = getUnansweredList();
-                    document.getElementById('valMissingList').textContent = missing.join(', ');
-                    banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-                
-                // Specifically highlight unanswered rows in red warning style
-                for (let i = 1; i <= TOTAL; i++) {
-                    const row = document.querySelector(`tr[data-q="${i}"]`);
-                    if (row && !document.querySelector(`input[name="q${i}"]:checked`)) {
-                        row.style.background = '#fef2f2';
-                        row.style.borderLeft = '4px solid #ef4444';
+                const confirmPrint = confirm("Ви відповіли не на всі запитання.\n\nБажаєте роздрукувати бланк БЕЗ РЕЗУЛЬТАТІВ (із порожніми полями для заповнення)?");
+                if (!confirmPrint) {
+                    // Force update results to show banner and lists
+                    updateResults();
+                    const banner = document.getElementById('valBanner');
+                    if (banner) {
+                        banner.classList.add('show');
+                        const missing = getUnansweredList();
+                        document.getElementById('valMissingList').textContent = missing.join(', ');
+                        banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }
+                    
+                    // Specifically highlight unanswered rows in red warning style
+                    for (let i = 1; i <= TOTAL; i++) {
+                        const row = document.querySelector(`tr[data-q="${i}"]`);
+                        if (row && !document.querySelector(`input[name="q${i}"]:checked`)) {
+                            row.style.background = '#fef2f2';
+                            row.style.borderLeft = '4px solid #ef4444';
+                        }
+                    }
+                    return;
                 }
-                return;
             }
             window.print();
         }
