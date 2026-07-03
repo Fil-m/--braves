@@ -632,7 +632,7 @@
 
         @page {
             size: A4;
-            margin: 0.2in 0.25in;
+            margin: 0.15in 0.2in;
         }
 
         /* Top-level Print Styles */
@@ -763,53 +763,130 @@
             }
 
             .rights-grid {
-                gap: 6px;
-                margin: 4px 0;
+                display: grid !important;
+                grid-template-columns: 1fr 1fr 1fr !important; /* 3 columns for print */
+                gap: 6px !important;
+                margin: 4px 0 !important;
                 page-break-inside: avoid;
             }
 
             .rights-card {
-                padding: 6px 8px;
+                padding: 4px 6px !important;
                 page-break-inside: avoid;
                 border-left-width: 3px !important;
             }
 
             .rights-card h4 {
-                font-size: 8.5pt;
-                margin-bottom: 2px;
+                font-size: 7.5pt !important;
+                margin-bottom: 2px !important;
             }
 
             .rights-card li {
-                font-size: 8pt;
-                line-height: 1.2;
+                font-size: 6.8pt !important;
+                line-height: 1.15 !important;
             }
 
             .contact {
-                margin-top: 10px;
-                padding: 8px 12px;
+                margin-top: 4px !important;
+                padding: 4px 10px !important;
                 background: var(--gradient) !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
+                gap: 10px !important;
             }
 
             .contact a {
-                font-size: 8.5pt;
+                font-size: 8.5pt !important;
+            }
+
+            .contact .langs-sm {
+                font-size: 7pt !important;
+            }
+
+            .contact-mid-text {
+                font-size: 7.5pt !important;
+                padding-left: 10px !important;
+                margin: 0 10px !important;
+                line-height: 1.2 !important;
+            }
+
+            #qr-code-img {
+                width: 48px !important;
+                height: 48px !important;
+                padding: 2px !important;
+                border-radius: 4px !important;
             }
 
             #resultsPanel {
-                padding: 8px;
+                padding: 4px 8px !important;
                 border: 1px solid #000 !important;
                 background: #fff !important;
-                margin-top: 4px;
+                margin-top: 4px !important;
             }
 
             #resultsPanel::before {
                 display: none !important;
             }
 
+            .results-header {
+                font-size: 10pt !important;
+                padding: 4px 8px !important;
+                margin-bottom: 4px !important;
+            }
+
+            .manual-calc-grid .manual-title {
+                font-size: 7.5pt !important;
+            }
+
+            .manual-calc-grid .manual-desc {
+                font-size: 7pt !important;
+                margin-bottom: 4px !important;
+            }
+
+            .manual-table {
+                font-size: 7pt !important;
+                margin-bottom: 4px !important;
+            }
+
+            .manual-table td {
+                padding: 2px 4px !important;
+            }
+
+            .manual-legend {
+                font-size: 7pt !important;
+                margin-top: 4px !important;
+                padding: 4px !important;
+            }
+
+            .bars {
+                gap: 4px 12px !important;
+            }
+
+            .bar-row {
+                padding: 4px 8px !important;
+            }
+
+            .bar-label {
+                margin-bottom: 2px !important;
+            }
+
+            .bar-label .cat-title {
+                font-size: 7.5pt !important;
+            }
+
+            .severity-badge {
+                font-size: 7pt !important;
+                padding: 1px 6px !important;
+            }
+
+            .bar-track {
+                height: 6px !important;
+            }
+
             .warn {
                 margin: 4px 0 !important;
                 padding: 4px 8px !important;
+                font-size: 7.5pt !important;
             }
 
             .no-print {
@@ -829,6 +906,19 @@
 
             #resultsContent {
                 display: block !important
+            }
+
+            /* Shrink diagnosis and legal text on page 4 specifically */
+            #page2 div[style*="border-left"] {
+                font-size: 7.5pt !important;
+                margin: 4px 0 !important;
+                padding-left: 8px !important;
+            }
+
+            #page2 div[style*="background:var(--lgrey)"] {
+                font-size: 7.5pt !important;
+                margin: 4px 0 !important;
+                padding: 6px 8px !important;
             }
 
             * {
